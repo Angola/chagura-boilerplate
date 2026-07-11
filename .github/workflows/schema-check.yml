@@ -1,0 +1,28 @@
+name: Schema Check
+
+# コアの JSON（現在地・意思決定史）を固定スキーマに対して検証する。
+# あとからツールで参照する前提のファイルなので、スキーマ違反を PR で弾く。
+#   PROJECT_STATUS.json  ← PROJECT_STATUS.schema.json
+#   DECISIONS.json       ← DECISIONS.schema.json
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # check-jsonschema は JSON Schema draft 2020-12 に対応。
+      # ubuntu-latest には pipx が同梱されているため追加のセットアップは不要。
+      - name: Validate PROJECT_STATUS.json
+        run: pipx run check-jsonschema --schemafile PROJECT_STATUS.schema.json PROJECT_STATUS.json
+
+      - name: Validate DECISIONS.json
+        run: pipx run check-jsonschema --schemafile DECISIONS.schema.json DECISIONS.json
