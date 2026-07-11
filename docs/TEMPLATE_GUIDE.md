@@ -42,7 +42,28 @@
 3. **リポジトリ設定でスカッシュマージのみを許可する**
    （Settings > General > Pull Requests → *Allow squash merging* だけを ON）。
    バージョン自動採番（`version-bump.yml`）がスカッシュコミットのメッセージ＝PR タイトルを前提にしているため。
-4. 作成したリポジトリを clone し、下記のプレースホルダ置換を行う。
+4. 作成された最初の push で **`Template Init` ワークフローが自動初期化**する（下記）。
+   完了後にリポジトリを clone し、残りの手順（リポジトリ設定・DESIGN の記述など）を行う。
+
+#### 自動初期化（Template Init ワークフロー）
+
+「Use this template」で作成したリポジトリでは、`.github/workflows/template-init.yml` が
+**初回 push で 1 回だけ**走り、次を自動で行う：
+
+- `README.md` を **リポジトリ名だけ**の最小構成（`# <repo>`）に書き換える
+- `VERSION` を **`0.1.0` にリセット**する（テンプレ本体の bump 済みバージョンを引き継がせない）
+- プレースホルダ `<プロジェクト名>` → リポジトリ名、`<owner>/<repo>` → 実オーナー/リポジトリ に置換
+- `docs/TEMPLATE_GUIDE.md`（このファイル）・初期化ワークフロー・マーカーを削除
+- 上記を `chore: initialize project from template [skip version]` の 1 コミットとして push
+
+初期化が終わるまで（マーカー `.github/.template-init-pending` が残っている間）は
+`version-bump.yml` もバージョンを bump しない。**手動コピー（方式 B）ではこの自動処理は走らない**
+ので、README/VERSION/プレースホルダは手で整えること（下記）。
+
+> **なぜ VERSION をリセットするのか**：テンプレート本体（この repo）は開発のたびに
+> `version-bump.yml` が `VERSION` を上げていく（例：`0.1.2`）。テンプレートは全ファイルを
+> そのままコピーするため、放置すると新プロジェクトがテンプレの途中バージョンから始まってしまう。
+> 自動初期化（方式 A）はこれを `0.1.0` に戻す。方式 B では **手で `0.1.0` に戻すこと**。
 
 ### B. 手元でコピーして使う
 
@@ -70,7 +91,8 @@ cd /path/to/new-repo && git init
 2. `PROJECT_STATUS.json` の `metadata` を埋める（project_name / owner / last_updated など）。
    日付フィールドは `YYYY-MM-DD` 形式（テンプレのプレースホルダ日付を実日付に置き換える）。
 3. `docs/DESIGN.md` に §1 から実際のプロダクト定義を書く。
-4. `VERSION` は `0.1.0` のまま開始（以降は Actions が自動更新するので手で触らない）。
+4. `VERSION` を `0.1.0` に戻して開始する（テンプレ本体の bump 済みバージョンを消す。方式 A では自動）。
+   以降は Actions が自動更新するので手で触らない。
 
 ## 同梱物
 
@@ -88,6 +110,8 @@ cd /path/to/new-repo && git init
 | `docs/CODE_READING.md` | コードの読み方ガイド |
 | `docs/DEPLOY.md` | デプロイ手順 |
 | `.github/pull_request_template.md` | PR テンプレ（完了チェックリスト入り） |
+| `.github/workflows/template-init.yml` | テンプレ作成直後の初回 push で自動初期化（README/VERSION/プレースホルダ）。実行後に自身を削除 |
+| `.github/.template-init-pending` | 未初期化マーカー。初期化完了で削除される（version-bump もこれがある間は待つ） |
 | `.github/workflows/version-bump.yml` | main への push ごとに自動 bump・タグ・Release |
 | `.github/workflows/schema-check.yml` | `PROJECT_STATUS.json` / `DECISIONS.json` を固定スキーマで検証 |
 | `.github/dependabot.yml` | `github-actions` の依存を weekly 更新 |

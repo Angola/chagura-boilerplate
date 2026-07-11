@@ -8,6 +8,14 @@
       "reason": "履歴の一貫性と、バージョン自動更新の判定（コミットメッセージ＝PR タイトル）を成立させるため（CLAUDE.md）",
       "scope": "Process",
       "superseded_by": null
+    },
+    {
+      "date": "2026-07-11",
+      "id": "DEC-002",
+      "decision": "テンプレートから作成した初回 push で Template Init ワークフローが README をリポジトリ名だけに書き換え、VERSION を 0.1.0 にリセットし、初期化マーカーが残る間は version-bump を止める",
+      "reason": "テンプレートは全ファイルをコピーするため、テンプレ本体の bump 済み VERSION を新プロジェクトが引き継いでしまう。初期化を自動化してドリフトを断ち、README も手作業なしでプロジェクト用に初期化するため",
+      "scope": "Process",
+      "superseded_by": null
     }
   ]
 }

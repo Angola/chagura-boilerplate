@@ -48,6 +48,7 @@
   ],
   "update_log": [
     { "date": "2026-01-01", "by": "unknown", "change": "初版作成（boilerplate から生成）" },
-    { "date": "2026-07-11", "by": "Claude", "change": "README をプロジェクト用スケルトンに刷新し、テンプレ説明を docs/TEMPLATE_GUIDE.md に分離" }
+    { "date": "2026-07-11", "by": "Claude", "change": "README をプロジェクト用スケルトンに刷新し、テンプレ説明を docs/TEMPLATE_GUIDE.md に分離" },
+    { "date": "2026-07-11", "by": "Claude", "change": "Template Init ワークフローを追加（初回 push で README 書き換え・VERSION を 0.1.0 にリセット・プレースホルダ置換）。version-bump に未初期化ガードを追加（DEC-002）" }
   ]
 }
