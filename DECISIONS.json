@@ -1,0 +1,13 @@
+{
+  "$schema": "./DECISIONS.schema.json",
+  "decisions": [
+    {
+      "date": "2026-01-01",
+      "id": "DEC-001",
+      "decision": "マージはスカッシュマージのみ、バージョンは GitHub Actions で自動採番する",
+      "reason": "履歴の一貫性と、バージョン自動更新の判定（コミットメッセージ＝PR タイトル）を成立させるため（CLAUDE.md）",
+      "scope": "Process",
+      "superseded_by": null
+    }
+  ]
+}
