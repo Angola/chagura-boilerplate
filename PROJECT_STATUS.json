@@ -5,7 +5,7 @@
     "project_id": "unknown",
     "status": "planning",
     "owner": "unknown",
-    "last_updated": "2026-01-01",
+    "last_updated": "2026-07-11",
     "updated_by": "unknown"
   },
   "current_summary": {
@@ -47,6 +47,7 @@
     { "type": "Staging", "url": "unknown", "notes": "" }
   ],
   "update_log": [
-    { "date": "2026-01-01", "by": "unknown", "change": "初版作成（boilerplate から生成）" }
+    { "date": "2026-01-01", "by": "unknown", "change": "初版作成（boilerplate から生成）" },
+    { "date": "2026-07-11", "by": "Claude", "change": "README をプロジェクト用スケルトンに刷新し、テンプレ説明を docs/TEMPLATE_GUIDE.md に分離" }
   ]
 }
