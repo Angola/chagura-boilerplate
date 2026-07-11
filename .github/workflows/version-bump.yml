@@ -34,7 +34,19 @@ jobs:
           ref: main
           fetch-depth: 0
 
+      # テンプレートから作成した直後（未初期化）はバージョンを bump しない。
+      # template-init.yml が初期化を終えてマーカーを消すまで待つ。
+      - name: Skip while template init is pending
+        id: guard
+        run: |
+          if [ -f .github/.template-init-pending ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Determine bump level
+        if: steps.guard.outputs.skip == 'false'
         id: level
         env:
           # コミットメッセージはスクリプトへ直接展開せず env 経由で渡す
@@ -50,6 +62,7 @@ jobs:
           echo "level=$LEVEL" >> "$GITHUB_OUTPUT"
 
       - name: Bump VERSION
+        if: steps.guard.outputs.skip == 'false'
         id: bump
         run: |
           CURRENT="$(cat VERSION)"
@@ -64,6 +77,7 @@ jobs:
           echo "version=$NEW" >> "$GITHUB_OUTPUT"
 
       - name: Commit, tag and release
+        if: steps.guard.outputs.skip == 'false'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

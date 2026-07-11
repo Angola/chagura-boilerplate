@@ -8,6 +8,12 @@
 
 ## セットアップ（テンプレートから作成した直後にやること）
 
+> **「Use this template」で作成した場合、`Template Init` ワークフローが初回に自動で**
+> この README をリポジトリ名だけの最小構成に書き換え・`VERSION` を `0.1.0` にリセット・
+> プレースホルダ（`<プロジェクト名>` / `<owner>/<repo>`）を置換・`docs/TEMPLATE_GUIDE.md` を削除
+> します（下記 1・4〜6・8 は自動処理済み）。**手動コピー（`cp`）で使った場合は自動処理が走らない**
+> ので、以下を手で行ってください。
+
 1. **プレースホルダを置換**（`<...>` を全文検索して置換）：
 
    | プレースホルダ | 意味 |
@@ -22,7 +28,8 @@
 4. `PROJECT_STATUS.json` の `metadata`（project_name / owner / last_updated など）を埋める。
 5. `docs/DESIGN.md` に §1 から実際のプロダクト定義を書く。
 6. `VERSION` は `0.1.0` のまま開始（以降は GitHub Actions が自動更新するので手で触らない）。
-7. 不要になった `docs/TEMPLATE_GUIDE.md` を削除する。
+7. `.github/workflows/template-init.yml` と `.github/.template-init-pending` が残っていれば削除する。
+8. 不要になった `docs/TEMPLATE_GUIDE.md` を削除する。
 
 ## 開発ルール
 
