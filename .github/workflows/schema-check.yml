@@ -17,7 +17,7 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # check-jsonschema は JSON Schema draft 2020-12 に対応。
       # ubuntu-latest には pipx が同梱されているため追加のセットアップは不要。
