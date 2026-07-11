@@ -10,6 +10,8 @@
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-07-11
+
 ### Added
 
 - テンプレート利用ガイドを `docs/TEMPLATE_GUIDE.md` として分離（旧 README の内容）。
