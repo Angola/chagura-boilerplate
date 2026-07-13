@@ -17,21 +17,22 @@
 
 1. **ルールのハブは 1 枚**（`CLAUDE.md`）。各ドメインの一次情報は専用ファイルへ委譲する。
 2. **1 ドメイン = 1 ソース**：バージョン→`VERSION`、設計→`docs/DESIGN.md`、セキュリティ→`docs/SECURITY.md`。
-3. **記録は役割で 3 分離**（増え続ける履歴で現在地を汚さない）:
-   - **現在地** → `PROJECT_STATUS.json`（固定スキーマ・ツールから参照・増え続けない）
-   - **決定史（なぜ）** → `DECISIONS.json`（固定スキーマ・**追記専用**・撤回は `superseded_by`）
-   - **変更史（何を）** → `docs/CHANGELOG.md`（Keep a Changelog・人が読む・リリース単位）
-4. **ID 相互参照で追跡**：`CW-`(進行タスク) / `ISS-`(課題) / `DEC-`(意思決定)。
+3. **記録は役割で 3 分離**（すべて人が読む Markdown に一本化）:
+   - **やりたいこと** → `docs/MILESTONE.md`（ざっくりした目標・区切りは自由）
+   - **経緯・決定（なぜ）** → `docs/plans/`（作業ごとの plan を 1 ファイルで残す）
+   - **変更史（何を）** → `docs/CHANGELOG.md`（Keep a Changelog・リリース単位）
+4. **作業は plan 起点**：何かやるときは `docs/plans/` に plan を作り、背景・方針・経緯を残す。
 5. **機械で強制できるものは機械に**：バージョン bump・タグ・Release・CHANGELOG 繰り上げは
-   GitHub Actions が唯一の更新者。コアの JSON は固定スキーマを CI で検証（`schema-check.yml`）。
-6. **完了条件をチェックリスト化**：テスト・docs・セキュリティ・ステータス更新を「完了の定義」にする。
+   GitHub Actions が唯一の更新者。
+6. **完了条件をチェックリスト化**：テスト・docs・セキュリティ・plan を「完了の定義」にする。
 
-### なぜ現在地/決定史/変更史を分けるのか
+### なぜやりたいこと/経緯/変更史を分けるのか
 
-同じ「記録」でも軸が違う。**現在地**（status）は今のスナップショットで増え続けてはいけない。
-**決定史**（decisions）はイベント単位で「なぜ」を残す追記ログで、あとからツールで引きたい＝JSON。
-**変更史**（changelog）はリリース単位で「何を」を人に見せる出力用の記録＝md（GitHub Release にも出せる）。
-決定と変更は対をなすが、粒度・更新周期・読者が違うので同じファイルにまとめない。
+同じ「記録」でも軸が違う。**やりたいこと**（milestone）はこれから何をするかのざっくりした目標。
+**経緯・決定**（plan）はイベント単位で「なぜそうしたか」を残す記録。
+**変更史**（changelog）はリリース単位で「何を」を人に見せる出力用の記録（GitHub Release にも出せる）。
+粒度・更新周期・読者が違うので同じファイルにまとめない。以前は現在地/決定史を固定スキーマの
+JSON で管理していたが、メンテ負荷で開発が遅くなるため廃止し、Markdown に一本化した。
 
 ## 使い方
 
@@ -83,13 +84,12 @@ cd /path/to/new-repo && git init
 | --- | --- |
 | `<プロジェクト名>` | プロダクト名／コードネーム |
 | `<owner>/<repo>` | GitHub のオーナー／リポジトリ名 |
-| `<一言でこのプロダクトは何か>` | Current Summary の 1 行説明 |
+| `<一言でこのプロダクトは何か>` | README の 1 行説明 |
 
 最低限やること：
 
 1. `CLAUDE.md` の「リポジトリ構成」を実際の構成に合わせて書き換える（技術スタック依存の章）。
-2. `PROJECT_STATUS.json` の `metadata` を埋める（project_name / owner / last_updated など）。
-   日付フィールドは `YYYY-MM-DD` 形式（テンプレのプレースホルダ日付を実日付に置き換える）。
+2. `docs/MILESTONE.md` に「まずどこまで（1.0 など）で何をしたいか」をざっくり書く。
 3. `docs/DESIGN.md` に §1 から実際のプロダクト定義を書く。
 4. `VERSION` を `0.1.0` に戻して開始する（テンプレ本体の bump 済みバージョンを消す。方式 A では自動）。
    以降は Actions が自動更新するので手で触らない。
@@ -99,11 +99,9 @@ cd /path/to/new-repo && git init
 | パス | 役割 |
 | --- | --- |
 | `CLAUDE.md` | 開発ルールのハブ（AI エージェント／人間の両方が読む一次ルール） |
-| `PROJECT_STATUS.json` | プロジェクトの**現在地**（固定スキーマ・CW/ISS で追跡・増え続けない） |
-| `PROJECT_STATUS.schema.json` | 現在地の JSON Schema（完全固定・記入ガイドを `description` に内蔵） |
-| `DECISIONS.json` | **決定史**（DEC-・追記専用・撤回は `superseded_by`） |
-| `DECISIONS.schema.json` | 決定史の JSON Schema（完全固定） |
 | `VERSION` | SemVer 1 行。Actions が唯一の更新者 |
+| `docs/MILESTONE.md` | **やりたいこと**。ざっくりした目標（区切りは自由） |
+| `docs/plans/` | **経緯・決定**。作業ごとの plan を 1 ファイルで残す |
 | `docs/CHANGELOG.md` | **変更史**。Keep a Changelog 形式・`Unreleased` に随時追記 |
 | `docs/SECURITY.md` | 「懸念｜対策方針｜状況」の 3 列表で管理（LLM リスク節つき） |
 | `docs/DESIGN.md` | §番号見出しのプロダクト設計 |
@@ -113,9 +111,7 @@ cd /path/to/new-repo && git init
 | `.github/workflows/template-init.yml` | テンプレ作成直後の初回 push で自動初期化（README/VERSION/プレースホルダ）。実行後に自身を削除 |
 | `.github/.template-init-pending` | 未初期化マーカー。初期化完了で削除される（version-bump もこれがある間は待つ） |
 | `.github/workflows/version-bump.yml` | main への push ごとに自動 bump・タグ・Release |
-| `.github/workflows/schema-check.yml` | `PROJECT_STATUS.json` / `DECISIONS.json` を固定スキーマで検証 |
 | `.github/dependabot.yml` | `github-actions` の依存を weekly 更新 |
-| `.claude/skills/project-status/` | `/project-status` で今の状況を一目で報告（読み取りのみ） |
 | `.gitignore` / `.editorconfig` | 汎用の最小規約 |
 
 ## スコープの前提（個人／少人数開発）
