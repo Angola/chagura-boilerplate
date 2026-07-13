@@ -20,12 +20,12 @@
    | --- | --- |
    | `<プロジェクト名>` | プロダクト名／コードネーム |
    | `<owner>/<repo>` | GitHub のオーナー／リポジトリ名 |
-   | `<一言でこのプロダクトは何か>` | この README / `PROJECT_STATUS.json` の 1 行説明 |
+   | `<一言でこのプロダクトは何か>` | この README の 1 行説明 |
 
 2. **リポジトリ設定**：`Settings > General > Pull Requests` で **Squash merging のみ** を許可する
    （バージョン自動採番 `version-bump.yml` がスカッシュコミットのメッセージ＝PR タイトルを前提にしているため）。
 3. `CLAUDE.md` の「リポジトリ構成」を実際の構成に合わせて書き換える。
-4. `PROJECT_STATUS.json` の `metadata`（project_name / owner / last_updated など）を埋める。
+4. `docs/MILESTONE.md` に「まずどこまで（1.0 など）で何をしたいか」をざっくり書く。
 5. `docs/DESIGN.md` に §1 から実際のプロダクト定義を書く。
 6. `VERSION` は `0.1.0` のまま開始（以降は GitHub Actions が自動更新するので手で触らない）。
 7. `.github/workflows/template-init.yml` と `.github/.template-init-pending` が残っていれば削除する。
@@ -36,8 +36,8 @@
 このリポジトリの開発ルール（ブランチ運用・バージョニング・ドキュメント・完了チェックリスト）は
 **`CLAUDE.md`** に集約されている。作業前に必ず読むこと。
 
-- **現在地** → `PROJECT_STATUS.json`（固定スキーマ・ツールから参照）
-- **決定史（なぜ）** → `DECISIONS.json`（追記専用・撤回は `superseded_by`）
+- **やりたいこと** → `docs/MILESTONE.md`（ざっくりした目標・区切りは自由）
+- **経緯・決定（なぜ）** → `docs/plans/`（作業ごとの plan を 1 ファイルで残す）
 - **変更史（何を）** → `docs/CHANGELOG.md`（Keep a Changelog）
 - **設計** → `docs/DESIGN.md` ／ **セキュリティ** → `docs/SECURITY.md`
 
@@ -51,7 +51,7 @@
 
 ### 技術スタック
 
-<選定した技術。`docs/DESIGN.md` §2 と `PROJECT_STATUS.json` の tech_stack にも反映する>
+<選定した技術。`docs/DESIGN.md` §2 にも反映する>
 
 ### セットアップ / 開発
 

@@ -8,7 +8,7 @@ PR タイトルは Conventional Commits 形式（feat: / fix: / docs: / chore: .
 
 ## 概要
 
-<!-- この PR で何を・なぜ変えるか。関連する DEC-/ISS-/CW- があれば書く -->
+<!-- この PR で何を・なぜ変えるか。関連する plan（docs/plans/）や milestone があれば書く -->
 
 ## 変更点
 
@@ -27,5 +27,5 @@ PR タイトルは Conventional Commits 形式（feat: / fix: / docs: / chore: .
 - [ ] セキュリティ上の懸念を `docs/SECURITY.md` に反映した
 - [ ] 該当する docs（`DESIGN.md` / `CODE_READING.md` / `DEPLOY.md` ほか）を更新した
 - [ ] `docs/CHANGELOG.md` の `Unreleased` に変更内容を追記した
-- [ ] `PROJECT_STATUS.json` を更新した（固定スキーマに適合）
-- [ ] 意思決定があれば `DECISIONS.json` に追記した（撤回は `superseded_by`）
+- [ ] 作業の背景・方針・意思決定を `docs/plans/` に plan として残した
+- [ ] 必要なら `docs/MILESTONE.md` を更新した
