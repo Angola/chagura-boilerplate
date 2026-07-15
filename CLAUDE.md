@@ -60,6 +60,12 @@
 - **ドキュメント・資料はすべて `docs/` 配下に書く**
 - チェンジログは `docs/CHANGELOG.md`（Keep a Changelog 形式）。
   作業のたびに `Unreleased` セクションへ追記する
+- **`docs/CHANGELOG.md` は `.gitattributes` で `merge=union` を指定している**（コンフリクト対策）:
+  - 複数の PR が `Unreleased` に追記しても、Git が両方の行を残して自動マージするため、
+    コンフリクトマーカーは原則発生しない（ローカルの merge / rebase / cherry-pick、GitHub 上のマージの両方で有効）
+  - `merge=union` は Git 組み込みのマージドライバで、追加設定・インストールは不要
+  - 副作用はまれに行順が入れ替わる程度。気づいたらリリース時などに整えればよく、手動解決は原則不要
+  - `.gitattributes` のこの指定を削除・変更しないこと
 - `docs/` には最低限、以下のファイルを維持する:
   - `DESIGN.md` — プロダクト仕様・アーキテクチャ（一次情報）
   - `MILESTONE.md` — マイルストーン（ざっくりやりたいこと。区切りは自由）
