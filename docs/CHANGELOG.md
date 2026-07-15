@@ -12,6 +12,10 @@
 
 ### Added
 
+- `.gitattributes` を新設し、`docs/CHANGELOG.md merge=union` を指定。複数 PR が `Unreleased` に
+  追記した際のマージコンフリクトを、Git 組み込みの union マージドライバ（両方の行を残して自動マージ）
+  で仕組みとして解消。あわせて `CLAUDE.md` にルールとして明記。
+
 - `docs/MILESTONE.md` を新設。ざっくりした目標（「1.0 で何をしたいか」等）を区切り自由で書くファイル。
 - `docs/plans/`（＋ `docs/plans/README.md`）を新設。作業ごとの plan（やりたいこと・背景・方針・経緯）を
   1 ファイルとして残す運用の受け皿。従来の `DECISIONS.json`（「なぜ」の記録）を置き換える。
